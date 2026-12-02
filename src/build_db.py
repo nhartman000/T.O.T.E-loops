@@ -17,10 +17,10 @@ def steps_for(loop: dict) -> list[dict]:
     """Construct the canonical observe-model-intend-act-observe branch."""
     return [
         {"step_index": 0, "phase": "TEST", "operator_id": "external_observe", "plain_text": loop["initial_test"], "nych_text": f"👀 {loop['initial_test']}", "proposition_kind": "OBSERVED", "provenance": "explicit", "next_on_match": 1, "next_on_mismatch": 1},
-        {"step_index": 1, "phase": "TEST", "operator_id": "internal_model", "plain_text": "Compare observed state with the exit predicate.", "nych_text": "👁️🧠 compare observed state with protected exit predicate", "proposition_kind": "MODELED", "provenance": "inferred", "next_on_match": 5, "next_on_mismatch": 2},
-        {"step_index": 2, "phase": "OPERATE", "operator_id": "operative_intent", "plain_text": "Select one admissible operation without asserting its outcome.", "nych_text": "🗯️ select one admissible operation; outcome remains predicted", "proposition_kind": "INTENDED", "provenance": "predicted", "next_on_match": 3, "next_on_mismatch": 3},
-        {"step_index": 3, "phase": "OPERATE", "operator_id": "execute", "plain_text": "Execute the selected operation.", "nych_text": "💪 execute selected operation", "proposition_kind": "EXECUTED", "provenance": "explicit", "next_on_match": 4, "next_on_mismatch": 4},
-        {"step_index": 4, "phase": "TEST", "operator_id": "external_observe", "plain_text": "Reinspect external evidence; repeat if the exit predicate is false.", "nych_text": "👀 verify postcondition; if mismatch return to 🗯️ then 💪", "proposition_kind": "POSTCONDITION", "provenance": "postcondition", "next_on_match": 5, "next_on_mismatch": 2},
+        {"step_index": 1, "phase": "TEST", "operator_id": "internal_model", "plain_text": "Compare observed state with the exit predicate.", "nych_text": "👁️ compare observed state with protected exit predicate", "proposition_kind": "MODELED", "provenance": "inferred", "next_on_match": 5, "next_on_mismatch": 2},
+        {"step_index": 2, "phase": "OPERATE", "operator_id": "operative_intent", "plain_text": "Select one admissible operation without asserting its outcome.", "nych_text": "🧠🗯 select one admissible operation; outcome remains predicted", "proposition_kind": "INTENDED", "provenance": "predicted", "next_on_match": 3, "next_on_mismatch": 3},
+        {"step_index": 3, "phase": "OPERATE", "operator_id": "execute", "plain_text": "Execute the selected operation.", "nych_text": "🙌 execute selected operation", "proposition_kind": "EXECUTED", "provenance": "explicit", "next_on_match": 4, "next_on_mismatch": 4},
+        {"step_index": 4, "phase": "TEST", "operator_id": "external_observe", "plain_text": "Reinspect external evidence; repeat if the exit predicate is false.", "nych_text": "👀 verify postcondition; if mismatch return to 🧠🗯 then 🙌", "proposition_kind": "POSTCONDITION", "provenance": "postcondition", "next_on_match": 5, "next_on_mismatch": 2},
         {"step_index": 5, "phase": "EXIT", "operator_id": None, "plain_text": loop["exit_predicate"], "nych_text": f"EXIT only if 👀 evidence matches: {loop['exit_predicate']}", "proposition_kind": "POSTCONDITION", "provenance": "postcondition", "next_on_match": None, "next_on_mismatch": 2}
     ]
 
@@ -74,7 +74,7 @@ def build() -> None:
             steps = steps_for(loop)
             procedure = procedures.get(loop['loop_id'])
             if procedure is not None:
-                for index, key, prefix in ((3, 'operation', '💪'), (4, 'fresh_retest', '👀')):
+                for index, key, prefix in ((3, 'operation', '🙌'), (4, 'fresh_retest', '👀')):
                     steps[index]['plain_text'] = procedure[key]['text']
                     steps[index]['nych_text'] = prefix + ' ' + procedure[key]['text']
             for step in steps:

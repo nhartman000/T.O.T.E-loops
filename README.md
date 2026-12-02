@@ -11,9 +11,15 @@ not replacements for every word.
 | Symbol | Meaning |
 | --- | --- |
 | `👀` | externally observe or inspect evidence |
-| `👁️🧠` | internally model, imagine, recall, or compare |
-| `🗯️` | operative thought or intention |
-| `💪` | execute an operation |
+| `👁️` | internally model, imagine, recall, or compare |
+| `🧠🗯` | operative thought or intention |
+| `🙌` | execute an operation |
+
+These four glyphs are the T.O.T.E roles drawn from the canonical NYCH modality
+operator set approved 2026-12-01 (🫶 internal kinesthetic, 🙌 external
+kinesthetic, 👀 external visual, 👁️ internal visual, 👂 internal auditory,
+👂👂 external auditory, 🧠💭 remember, 🧠🗯 imagine, 👃 smell, 👅 taste); they
+replace the earlier 👁️🧠 / 🗯️ / 💪 symbols.
 
 An action is never recorded as an observation. A predicted postcondition is not
 promoted to an observed state. A loop exits only after external evidence matches

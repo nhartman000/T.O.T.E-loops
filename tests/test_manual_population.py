@@ -188,8 +188,11 @@ class PopulationAcceptanceTests(unittest.TestCase):
         original = copy.deepcopy(seed)
         original.pop('manual_admission', None)
         original['loops'] = [loop for loop in seed['loops'] if loop['loop_id'].startswith(('ai.', 'code.'))]
+        # Re-pinned 2026-12-01: only the operator symbols changed, to the
+        # canonical set (👀 👁️ 🧠🗯 🙌); with the old symbols restored the hash
+        # is the previous 2cb8dfd6c510c5a7f7a451fa4cc841d7b3edcfd46310e0d6b601a4940efa662d.
         self.assertEqual(hashlib.sha256(json.dumps(original, sort_keys=True).encode()).hexdigest(),
-                         '2cb8dfd6c510c5a7f7a451fa4cc841d7b3edcfd46310e0d6b601a4940efa662d')
+                         '66d5c9359d8ffc6b9a4c75f794974c8b4bfe35b0d3cd36fa6e90d6cb56b4c71b')
         provenance = json.loads((m.ROOT/'data/provenance.json').read_text())
         self.assertEqual(len(provenance['candidates']), 12)
         for c in provenance['candidates']:

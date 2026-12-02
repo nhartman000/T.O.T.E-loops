@@ -130,7 +130,7 @@ def build_isolated(seed, candidates, folder):
             steps = steps_for(loop)
             if loop['loop_id'] in by_id:
                 procedure = by_id[loop['loop_id']]['procedure']
-                for index, key, prefix in [(3, 'operation', '💪'), (4, 'fresh_retest', '👀')]:
+                for index, key, prefix in [(3, 'operation', '🙌'), (4, 'fresh_retest', '👀')]:
                     steps[index]['plain_text'] = procedure[key]['text']
                     steps[index]['nych_text'] = prefix + ' ' + procedure[key]['text']
             for s in steps:

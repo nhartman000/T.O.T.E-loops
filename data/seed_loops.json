@@ -427,7 +427,7 @@
       "evidence_channel": "internal",
       "may_assert_action": 0,
       "operator_id": "internal_model",
-      "symbol": "👁️🧠"
+      "symbol": "👁️"
     },
     {
       "canonical_name": "operative intention",
@@ -435,7 +435,7 @@
       "evidence_channel": "internal",
       "may_assert_action": 0,
       "operator_id": "operative_intent",
-      "symbol": "🗯️"
+      "symbol": "🧠🗯"
     },
     {
       "canonical_name": "execution",
@@ -443,7 +443,7 @@
       "evidence_channel": "external-effect",
       "may_assert_action": 1,
       "operator_id": "execute",
-      "symbol": "💪"
+      "symbol": "🙌"
     }
   ],
   "schema_version": "0.1.0"
