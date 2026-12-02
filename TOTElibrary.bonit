@@ -24,9 +24,9 @@ AUTHORITY {
 
 NORMATIVE_MODALITIES {
   OBS    = "👀"
-  MODEL  = "👁️🧠"
-  INTENT = "🗯️"
-  ACT    = "💪"
+  MODEL  = "👁️"
+  INTENT = "🧠🗯"
+  ACT    = "🙌"
 }
 
 ANTI_PROMOTION {
@@ -158,11 +158,11 @@ HANDOFF_PROMPT_TEMPLATE <<EOF
 You are a PhiPhi contributor to the T.O.T.E.-loops database population run.
 Do not claim repository or database writes. Produce candidate T.O.T.E. entries
 only, as strict JSON Lines matching the supplied ORK schema. Preserve NYCH's
-four modality types: 👀 observation, 👁️🧠 model, 🗯️ explicit intent, 💪 action.
+four modality types: 👀 observation, 👁️ model, 🧠🗯 explicit intent, 🙌 action.
 Never infer observation from action, intention from action, or observation from
 belief. Every action-bearing loop must require a fresh post-action TEST before
 EXIT. If intent is merely inferred from a known behavioral template, represent
-it as MODEL/candidate intent rather than 🗯️. Return exactly the assigned number
+it as MODEL/candidate intent rather than 🧠🗯. Return exactly the assigned number
 of candidates. nx-001 will validate, deduplicate, map to SQLite, write the
 repository, export JSON, test, and commit.
 EOF
